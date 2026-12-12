@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320" fill="none"><rect x="0" y="0" width="480" height="320" rx="0" fill="#f1f5f9" />
+    <rect x="0" y="0" width="480" height="320" rx="0" fill="url(#dots)" />
+    <defs><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#cbd5e1"/></pattern></defs>
+    <rect x="36" y="86" width="86" height="16" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+    <rect x="36" y="116" width="180" height="18" rx="9" fill="#334155" /><rect x="36" y="142" width="140" height="18" rx="9" fill="#334155" />
+    <rect x="36" y="176" width="170" height="8" rx="4" fill="#cbd5e1" /><rect x="36" y="192" width="130" height="8" rx="4" fill="#cbd5e1" />
+    <rect x="36" y="218" width="76" height="24" rx="6" fill="#4f46e5" /><rect x="122" y="218" width="76" height="24" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <g>
+  <rect x="252" y="62" width="196" height="196" rx="14" fill="#c7d2fe" />
+  <path d="M281.4 214.88 L334.32 144.32 L369.6 183.51999999999998 L393.12 160 L424.48 214.88 Z" fill="#a5b4fc"/>
+  <circle cx="393.12" cy="116.88" r="15.68" fill="#a5b4fc"/>
+</g></svg>

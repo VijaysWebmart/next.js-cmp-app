@@ -1,0 +1,59 @@
+{
+  "name": "next-js-cms",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "validate": "npm run typecheck && npm run lint && npm run build",
+    "payload": "payload",
+    "generate:types": "payload generate:types",
+    "generate:importmap": "payload generate:importmap",
+    "migrate:create": "payload migrate:create",
+    "migrate": "payload migrate",
+    "test:e2e": "playwright test",
+    "test:e2e:install": "playwright install chromium",
+    "lhci": "lhci autorun",
+    "seed": "payload run src/seed/index.ts",
+    "generate:samples": "node scripts/generate-sample-images.mjs && node scripts/generate-block-thumbnails.mjs",
+    "test:e2e:seed": "node scripts/seed-test-db.mjs",
+    "start:test": "node scripts/start-test-server.mjs"
+  },
+  "dependencies": {
+    "@payloadcms/db-postgres": "^3.95.0",
+    "@payloadcms/live-preview-react": "^3.95.0",
+    "@payloadcms/next": "^3.95.0",
+    "@payloadcms/richtext-lexical": "^3.95.0",
+    "graphql": "^16.15.0",
+    "lucide-react": "^1.89.0",
+    "next": "^16.5.1",
+    "payload": "^3.95.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@lhci/cli": "^0.17.0",
+    "@playwright/test": "^1.65.2",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^24.19.4",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^10.16.0",
+    "eslint-config-next": "^16.5.1",
+    "playwright": "^1.65.2",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3"
+  },
+  "overrides": {
+    "dompurify": "^3.5.1",
+    "happy-dom": "^21.0.4"
+  }
+}
