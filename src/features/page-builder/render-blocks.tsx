@@ -15,6 +15,7 @@ import { MediaContentBlockComponent } from './blocks/media-content/component'
 import { MediaBlockComponent } from './blocks/media/component'
 import { PricingBlockComponent } from './blocks/pricing/component'
 import { StatsBlockComponent } from './blocks/stats/component'
+import { TeamBlockComponent } from './blocks/team/component'
 import { TestimonialsBlockComponent } from './blocks/testimonials/component'
 
 export type PageBlock = NonNullable<Page['layout']>[number]
@@ -47,6 +48,8 @@ function renderBlock(block: PageBlock, index: number) {
       return <TestimonialsBlockComponent block={block} />
     case 'pricing':
       return <PricingBlockComponent block={block} />
+    case 'team':
+      return <TeamBlockComponent block={block} />
     case 'logoCloud':
       return <LogoCloudBlockComponent block={block} />
     default: {

@@ -14,6 +14,7 @@ import type {
   Page,
   PricingBlock,
   StatsBlock,
+  TeamBlock,
   TestimonialsBlock,
 } from '@/payload-types'
 
@@ -601,6 +602,138 @@ export function samplePages(media: MediaResolver): SamplePage[] {
   ]
 }
 
+export const featureImageCards = (media: MediaResolver): FeatureGridBlock => ({
+  blockType: 'featureGrid',
+  heading: 'Everything you need to succeed. All in one platform.',
+  intro: 'Powerful, easy-to-use tools to help you grow, optimize, and scale your business—without the overwhelm.',
+  items: [
+    {
+      title: 'Tailored billing solutions',
+      image: media('dashboard'),
+      text: 'Automate recurring invoices, usage tiers, and tax calculations in one place.',
+    },
+    {
+      title: 'Inventory oversight',
+      image: media('teal'),
+      text: 'Track stock levels across warehouses in real time with low-inventory alerts.',
+    },
+    {
+      title: 'Smartphone application',
+      image: media('violet'),
+      text: 'Approve expenses, check cash flow, and manage orders from anywhere.',
+    },
+    {
+      title: 'Structured expenses',
+      image: media('indigo'),
+      text: 'Categorise team spending automatically with custom approval rules.',
+    },
+    {
+      title: 'Sort receipts',
+      image: media('sky'),
+      text: 'Capture and match receipts to transactions in seconds with smart OCR.',
+    },
+    {
+      title: 'Analytics and reports',
+      image: media('amber'),
+      text: 'Export board-ready financial summaries and live cohort metrics.',
+    },
+  ],
+  design: { ...section, layout: 'imageCards', columns: '3', style: 'cards', align: 'center' },
+})
+
+export const teamHoverOverlay = (media: MediaResolver): TeamBlock => ({
+  blockType: 'team',
+  eyebrow: 'Our team',
+  heading: 'Our innovative, dynamic and talented team',
+  intro: 'Each member brings a unique blend of engineering, design, and product expertise.',
+  members: [
+    {
+      name: 'John Smith',
+      role: 'CEO & Founder',
+      photo: media('avatar1'),
+      socials: [
+        { platform: 'linkedin', url: 'https://linkedin.com' },
+        { platform: 'twitter', url: 'https://x.com' },
+        { platform: 'github', url: 'https://github.com' },
+      ],
+    },
+    {
+      name: 'Elena Rostova',
+      role: 'Head of Design',
+      photo: media('avatar2'),
+      socials: [
+        { platform: 'linkedin', url: 'https://linkedin.com' },
+        { platform: 'instagram', url: 'https://instagram.com' },
+        { platform: 'website', url: 'https://example.com' },
+      ],
+    },
+    {
+      name: 'Marcus Vance',
+      role: 'VP of Engineering',
+      photo: media('avatar3'),
+      socials: [
+        { platform: 'linkedin', url: 'https://linkedin.com' },
+        { platform: 'github', url: 'https://github.com' },
+        { platform: 'youtube', url: 'https://youtube.com' },
+      ],
+    },
+  ],
+  design: { ...section, columns: '3', style: 'hoverOverlay', align: 'center' },
+})
+
+export const mediaContentFloating = (media: MediaResolver): MediaContentBlock => ({
+  blockType: 'mediaContent',
+  media: media('dashboard'),
+  floatingStat: {
+    prefix: '$',
+    value: 245450,
+    label: 'Monthly processed volume',
+  },
+  floatingMedia: media('slate'),
+  heading: 'Designed to deliver tangible outcomes',
+  richText: richText(
+    p('Take control of your operations with real-time visibility, automated workflows, and clear financial reporting.'),
+  ),
+  checklist: [
+    { text: 'Clarity over clutter' },
+    { text: 'People before features' },
+    { text: 'Security as a standard' },
+  ],
+  links: [button('Get started', '/pricing')],
+  design: { ...section, mediaPosition: 'left', mediaStyle: 'rounded' },
+})
+
+export const ctaChecklistBanner: CallToActionBlock = {
+  blockType: 'callToAction',
+  heading: 'We appreciate our valued clients and strive to provide the best service possible.',
+  checklist: [
+    { text: 'Innovative startups and ambitious scale-ups' },
+    { text: 'Enterprise teams running global operations' },
+    { text: 'Agencies and consultants managing client sites' },
+    { text: 'Finance, marketing, and product teams collaborating' },
+  ],
+  links: [button('Get started', '/pricing', 'secondary')],
+  design: { ...section, style: 'checklistBanner', paddingTop: 'md', paddingBottom: 'lg' },
+}
+
+export const ctaNewsletter: CallToActionBlock = {
+  blockType: 'callToAction',
+  heading: 'Build a complete website using our assistance',
+  text: 'Start your free trial today and see your ideas come to life easily and creatively.',
+  emailPlaceholder: 'Enter your email',
+  submitLabel: 'Get started',
+  checklist: [{ text: 'No credit card required' }, { text: '14-Day free trial' }],
+  design: { ...section, style: 'newsletter', paddingTop: 'lg', paddingBottom: 'lg' },
+}
+
+export const testimonialsMarquee = (media: MediaResolver): TestimonialsBlock => ({
+  ...testimonialsGrid(media),
+  eyebrow: 'Reviews',
+  heading: 'Hear from our customers about their experiences with us',
+  intro: 'From seamless onboarding to exceptional support and tangible results.',
+  design: { ...section, scheme: 'muted', layout: 'marquee', align: 'center' },
+})
+
 // ---------------------------------------------------------------- Library (showcase)
 
 export interface LibraryEntry {
@@ -622,16 +755,21 @@ export function blockLibrary(media: MediaResolver): LibraryEntry[] {
     { title: 'Image & text', variant: 'Image left, rounded', block: mediaContentLeft(media) },
     { title: 'Image & text', variant: 'Image right, framed', block: mediaContentRight(media) },
     { title: 'Image & text', variant: 'With checklist', block: mediaContentChecklist(media) },
+    { title: 'Image & text', variant: 'Floating stat & card', block: mediaContentFloating(media) },
     { title: 'Features', variant: 'Cards', block: featureCards },
+    { title: 'Features', variant: 'Image cards (animated)', block: featureImageCards(media) },
     { title: 'Features', variant: 'Plain, left aligned', block: featurePlain },
     { title: 'Features', variant: 'Centred, subtle background', block: featureCentered },
     { title: 'Features', variant: 'Bento with button', block: featureBento },
+    { title: 'Team', variant: 'Hover overlay cards', block: teamHoverOverlay(media) },
     { title: 'Feature accordion', variant: 'Image right', block: featureAccordion(media) },
     { title: 'FAQ', variant: 'Split', block: faqSplit },
     { title: 'FAQ', variant: 'Stacked', block: faqStacked },
     { title: 'Image', variant: 'Wide with caption', block: mediaWide(media) },
     { title: 'Gallery', variant: '3 columns', block: gallery(media) },
     { title: 'Call to action', variant: 'Banner', block: ctaBanner },
+    { title: 'Call to action', variant: 'Checklist banner', block: ctaChecklistBanner },
+    { title: 'Call to action', variant: 'Newsletter split', block: ctaNewsletter },
     { title: 'Call to action', variant: 'Split', block: ctaSplit },
     { title: 'Call to action', variant: 'Simple', block: ctaSimple },
     { title: 'Numbers', variant: 'Divided, dark background', block: statsDark },
@@ -644,6 +782,7 @@ export function blockLibrary(media: MediaResolver): LibraryEntry[] {
     },
     { title: 'Testimonials', variant: 'Grid', block: testimonialsGrid(media) },
     { title: 'Testimonials', variant: 'Featured', block: testimonialFeatured(media) },
+    { title: 'Testimonials', variant: 'Marquee', block: testimonialsMarquee(media) },
     { title: 'Pricing', variant: 'Three plans', block: pricing },
     { title: 'Articles', variant: 'Featured', block: articles(media) },
     {

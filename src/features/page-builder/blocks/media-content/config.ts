@@ -20,6 +20,29 @@ export const MediaContentBlock: Block = {
           label: 'Content',
           fields: [
             { name: 'media', type: 'upload', label: 'Image', relationTo: 'media', required: true },
+            {
+              name: 'floatingStat',
+              type: 'group',
+              label: 'Floating counter badge (optional)',
+              admin: { description: 'Animated number badge overlaid on the image.' },
+              fields: [
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'prefix', type: 'text', admin: { width: '25%', placeholder: '$' } },
+                    { name: 'value', type: 'number', label: 'Target number', admin: { width: '50%', placeholder: '245450' } },
+                    { name: 'suffix', type: 'text', admin: { width: '25%', placeholder: '+' } },
+                  ],
+                },
+                { name: 'label', type: 'text', admin: { placeholder: 'Monthly revenue' } },
+              ],
+            },
+            {
+              name: 'floatingMedia',
+              type: 'upload',
+              label: 'Floating secondary image (optional)',
+              relationTo: 'media',
+            },
             { name: 'eyebrow', type: 'text' },
             { name: 'heading', type: 'text', required: true },
             { name: 'richText', type: 'richText', label: 'Text' },

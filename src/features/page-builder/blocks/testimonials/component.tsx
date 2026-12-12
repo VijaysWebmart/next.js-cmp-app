@@ -4,6 +4,7 @@ import { Container } from '@/components/layout/container'
 import { cn } from '@/lib/cn'
 import type { TestimonialsBlock } from '@/payload-types'
 
+import { Reveal } from '../../components/animate'
 import { CmsImage, isMedia } from '../../components/cms-image'
 import { SectionHeading } from '../../components/section-heading'
 import { BlockSection } from '../../components/section'
@@ -53,11 +54,50 @@ function QuoteCard({ item }: { item: Item }) {
   )
 }
 
+function MarqueeCard({ item }: { item: Item }) {
+  return (
+    <figure className="flex w-[340px] shrink-0 flex-col justify-between rounded-[20px] border bg-surface/90 p-7 shadow-xs transition-[background-color,box-shadow] duration-300 hover:bg-surface hover:shadow-md sm:w-[360px]">
+      <blockquote className="line-clamp-4 text-pretty text-foreground">
+        <p>“{item.quote}”</p>
+      </blockquote>
+      <div>
+        <div className="my-6 h-px w-full bg-border" />
+        <Person item={item} />
+      </div>
+    </figure>
+  )
+}
+
 export function TestimonialsBlockComponent({ block }: { block: TestimonialsBlock }) {
   const { design } = block
   const items = block.items ?? []
   const [first, ...rest] = items
   const hasHeading = Boolean(block.heading || block.intro)
+
+  if (design.layout === 'marquee' && items.length) {
+    return (
+      <BlockSection design={design} label={block.heading ?? 'Testimonials'}>
+        <Container>
+          <Reveal>
+            <SectionHeading eyebrow={block.eyebrow} heading={block.heading} intro={block.intro} align={design.align} />
+          </Reveal>
+        </Container>
+        <Reveal delay={0.15} className={cn(hasHeading && 'mt-12 sm:mt-16')}>
+          <div className="group overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
+            <div className="flex w-max gap-6 pr-6 animate-marquee group-hover:[animation-play-state:paused]">
+              {[0, 1].map((dup) => (
+                <div key={dup} aria-hidden={dup === 1} className="flex shrink-0 gap-6">
+                  {items.map((item, index) => (
+                    <MarqueeCard key={`${dup}-${item.id ?? index}`} item={item} />
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        </Reveal>
+      </BlockSection>
+    )
+  }
 
   if (design.layout === 'featured' && first) {
     return (

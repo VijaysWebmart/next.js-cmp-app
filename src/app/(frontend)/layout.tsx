@@ -34,15 +34,12 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#fcfcfd' },
-    { media: '(prefers-color-scheme: dark)', color: '#16181d' },
-  ],
+  themeColor: '#fcfcfd',
 }
 
 export default function FrontendLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang={siteConfig.locale} className={inter.variable}>
+    <html lang={siteConfig.locale} className={inter.variable} data-theme="light" style={{ colorScheme: 'light' }}>
       <body className="flex min-h-dvh flex-col">
         <ToastProvider>
           <SkipLink />

@@ -56,6 +56,7 @@ export const TestimonialsBlock: Block = {
               options: [
                 { label: 'Grid of cards', value: 'grid' },
                 { label: 'Featured: first quote large, others below', value: 'featured' },
+                { label: 'Marquee: continuous scrolling row', value: 'marquee' },
               ],
             },
             alignField,

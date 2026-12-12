@@ -13,6 +13,7 @@ import { MediaContentBlock } from './media-content/config'
 import { MediaBlock } from './media/config'
 import { PricingBlock } from './pricing/config'
 import { StatsBlock } from './stats/config'
+import { TeamBlock } from './team/config'
 import { TestimonialsBlock } from './testimonials/config'
 
 /** Order here is the order editors see in the "Add section" drawer (grouped by admin.group). */
@@ -29,6 +30,7 @@ export const pageBlocks: Block[] = [
   StatsBlock,
   TestimonialsBlock,
   PricingBlock,
+  TeamBlock,
   ArticlesBlock,
   LogoCloudBlock,
 ]

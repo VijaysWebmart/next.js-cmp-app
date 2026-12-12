@@ -22,6 +22,7 @@ export const BLOCK_NAMES: Record<string, string> = {
   stats: 'Numbers',
   testimonials: 'Testimonials',
   pricing: 'Pricing',
+  team: 'Team',
   logoCloud: 'Logos',
 }
 
@@ -44,6 +45,11 @@ const VARIANT_LABELS: Record<string, string> = {
   full: 'Full width',
   bento: 'Bento',
   ticker: 'Ticker',
+  imageCards: 'Image cards',
+  hoverOverlay: 'Hover overlay',
+  checklistBanner: 'Checklist banner',
+  newsletter: 'Newsletter',
+  marquee: 'Marquee',
 }
 
 const SCHEME_LABELS: Record<string, string> = { muted: 'subtle background', dark: 'dark', brand: 'brand colour' }

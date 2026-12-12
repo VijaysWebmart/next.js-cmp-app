@@ -4,6 +4,8 @@ import { Container } from '@/components/layout/container'
 import { cn } from '@/lib/cn'
 import type { FeatureGridBlock } from '@/payload-types'
 
+import { Reveal } from '../../components/animate'
+import { CmsImage, isMedia } from '../../components/cms-image'
 import { CmsLink, CmsLinkGroup } from '../../components/cms-link'
 import { BlockIcon } from '../../components/icon'
 import { SectionHeading } from '../../components/section-heading'
@@ -107,6 +109,42 @@ function BentoGrid({ items }: { items: Feature[] }) {
   )
 }
 
+function ImageCardsGrid({ items, cols }: { items: Feature[]; cols: '2' | '3' | '4' }) {
+  return (
+    <ul className={cn('grid gap-6 lg:gap-8', columns[cols])}>
+      {items.map((item, index) => (
+        <li key={item.id ?? index} className="flex">
+          <Reveal delay={Math.min(index * 0.08, 0.5)} className="flex w-full">
+            <div className="group flex w-full flex-col gap-5 rounded-[20px] border bg-surface p-6 shadow-xs transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-md">
+              {isMedia(item.image) ? (
+                <figure className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-muted">
+                  <CmsImage
+                    media={item.image}
+                    fill
+                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                  />
+                </figure>
+              ) : item.icon ? (
+                <span className="flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary ring-1 ring-primary/15">
+                  <BlockIcon name={item.icon} className="size-6" />
+                </span>
+              ) : null}
+              <div className="space-y-1.5">
+                <h3 className="text-xl font-semibold tracking-tight">{item.title}</h3>
+                {item.text ? <p className="text-pretty text-muted-foreground">{item.text}</p> : null}
+              </div>
+              <div className="mt-auto">
+                <FeatureLink item={item} />
+              </div>
+            </div>
+          </Reveal>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 export function FeatureGridBlockComponent({ block }: { block: FeatureGridBlock }) {
   const { design } = block
   const style = design.style ?? 'cards'
@@ -121,6 +159,10 @@ export function FeatureGridBlockComponent({ block }: { block: FeatureGridBlock }
         {design.layout === 'bento' ? (
           <div className={cn(hasHeading && 'mt-12 sm:mt-16')}>
             <BentoGrid items={items} />
+          </div>
+        ) : design.layout === 'imageCards' ? (
+          <div className={cn(hasHeading && 'mt-12 sm:mt-16')}>
+            <ImageCardsGrid items={items} cols={design.columns ?? '3'} />
           </div>
         ) : (
           <ul

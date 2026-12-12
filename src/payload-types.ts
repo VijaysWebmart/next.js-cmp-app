@@ -151,6 +151,7 @@ export interface Page {
         | StatsBlock
         | TestimonialsBlock
         | PricingBlock
+        | TeamBlock
         | ArticlesBlock
         | LogoCloudBlock
       )[]
@@ -331,6 +332,16 @@ export interface ContentBlock {
  */
 export interface MediaContentBlock {
   media: number | Media;
+  /**
+   * Animated number badge overlaid on the image.
+   */
+  floatingStat?: {
+    prefix?: string | null;
+    value?: number | null;
+    suffix?: string | null;
+    label?: string | null;
+  };
+  floatingMedia?: (number | null) | Media;
   eyebrow?: string | null;
   heading: string;
   richText?: {
@@ -430,6 +441,7 @@ export interface FeatureGridBlock {
               | 'map-pin'
             )
           | null;
+        image?: (number | null) | Media;
         text?: string | null;
         enableLink?: boolean | null;
         link?: CmsPlainLink;
@@ -443,7 +455,7 @@ export interface FeatureGridBlock {
       }[]
     | null;
   design: {
-    layout: 'grid' | 'bento';
+    layout: 'grid' | 'bento' | 'imageCards';
     columns?: ('2' | '3' | '4') | null;
     style?: ('cards' | 'plain' | 'centered') | null;
     align?: ('center' | 'left') | null;
@@ -655,6 +667,17 @@ export interface GalleryBlock {
 export interface CallToActionBlock {
   heading: string;
   text?: string | null;
+  /**
+   * Shown on the right in Checklist banner, or below the form in Newsletter.
+   */
+  checklist?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  emailPlaceholder?: string | null;
+  submitLabel?: string | null;
   links?:
     | {
         link: CmsLink;
@@ -662,7 +685,7 @@ export interface CallToActionBlock {
       }[]
     | null;
   design: {
-    style: 'banner' | 'split' | 'simple';
+    style: 'banner' | 'checklistBanner' | 'newsletter' | 'split' | 'simple';
     scheme: 'default' | 'muted' | 'brand' | 'dark';
     paddingTop: 'none' | 'sm' | 'md' | 'lg' | 'xl';
     paddingBottom: 'none' | 'sm' | 'md' | 'lg' | 'xl';
@@ -730,7 +753,7 @@ export interface TestimonialsBlock {
       }[]
     | null;
   design: {
-    layout: 'grid' | 'featured';
+    layout: 'grid' | 'featured' | 'marquee';
     align?: ('center' | 'left') | null;
     scheme: 'default' | 'muted' | 'brand' | 'dark';
     paddingTop: 'none' | 'sm' | 'md' | 'lg' | 'xl';
@@ -787,6 +810,49 @@ export interface PricingBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'pricing';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TeamBlock".
+ */
+export interface TeamBlock {
+  /**
+   * Small label above the heading (optional).
+   */
+  eyebrow?: string | null;
+  heading?: string | null;
+  intro?: string | null;
+  members?:
+    | {
+        name: string;
+        role?: string | null;
+        photo?: (number | null) | Media;
+        url?: string | null;
+        socials?:
+          | {
+              platform: 'linkedin' | 'twitter' | 'github' | 'instagram' | 'youtube' | 'website';
+              url: string;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  design: {
+    columns: '2' | '3' | '4';
+    style: 'hoverOverlay' | 'cards';
+    align?: ('center' | 'left') | null;
+    scheme: 'default' | 'muted' | 'brand' | 'dark';
+    paddingTop: 'none' | 'sm' | 'md' | 'lg' | 'xl';
+    paddingBottom: 'none' | 'sm' | 'md' | 'lg' | 'xl';
+    /**
+     * Optional. Lets buttons jump here, e.g. "pricing" → link to #pricing.
+     */
+    anchor?: string | null;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'team';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -988,6 +1054,7 @@ export interface PagesSelect<T extends boolean = true> {
         stats?: T | StatsBlockSelect<T>;
         testimonials?: T | TestimonialsBlockSelect<T>;
         pricing?: T | PricingBlockSelect<T>;
+        team?: T | TeamBlockSelect<T>;
         articles?: T | ArticlesBlockSelect<T>;
         logoCloud?: T | LogoCloudBlockSelect<T>;
       };
@@ -1084,6 +1151,15 @@ export interface ContentBlockSelect<T extends boolean = true> {
  */
 export interface MediaContentBlockSelect<T extends boolean = true> {
   media?: T;
+  floatingStat?:
+    | T
+    | {
+        prefix?: T;
+        value?: T;
+        suffix?: T;
+        label?: T;
+      };
+  floatingMedia?: T;
   eyebrow?: T;
   heading?: T;
   richText?: T;
@@ -1125,6 +1201,7 @@ export interface FeatureGridBlockSelect<T extends boolean = true> {
     | {
         title?: T;
         icon?: T;
+        image?: T;
         text?: T;
         enableLink?: T;
         link?: T | CmsPlainLinkSelect<T>;
@@ -1276,6 +1353,14 @@ export interface GalleryBlockSelect<T extends boolean = true> {
 export interface CallToActionBlockSelect<T extends boolean = true> {
   heading?: T;
   text?: T;
+  checklist?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  emailPlaceholder?: T;
+  submitLabel?: T;
   links?:
     | T
     | {
@@ -1383,6 +1468,44 @@ export interface PricingBlockSelect<T extends boolean = true> {
   design?:
     | T
     | {
+        align?: T;
+        scheme?: T;
+        paddingTop?: T;
+        paddingBottom?: T;
+        anchor?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TeamBlock_select".
+ */
+export interface TeamBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  intro?: T;
+  members?:
+    | T
+    | {
+        name?: T;
+        role?: T;
+        photo?: T;
+        url?: T;
+        socials?:
+          | T
+          | {
+              platform?: T;
+              url?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  design?:
+    | T
+    | {
+        columns?: T;
+        style?: T;
         align?: T;
         scheme?: T;
         paddingTop?: T;

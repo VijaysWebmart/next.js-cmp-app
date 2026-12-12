@@ -34,6 +34,7 @@ export const FeatureGridBlock: Block = {
                   type: 'row',
                   fields: [{ name: 'title', type: 'text', required: true, admin: { width: '50%' } }, iconField()],
                 },
+                { name: 'image', type: 'upload', relationTo: 'media', label: 'Card image (for Image cards layout)' },
                 { name: 'text', type: 'textarea', admin: { rows: 2 } },
                 { name: 'enableLink', type: 'checkbox', label: 'Add a "Learn more" link' },
                 {
@@ -55,6 +56,7 @@ export const FeatureGridBlock: Block = {
               options: [
                 { label: 'Grid: equal columns', value: 'grid' },
                 { label: 'Bento: mixed card sizes', value: 'bento' },
+                { label: 'Image cards: rounded media cards', value: 'imageCards' },
               ],
             },
             {
